@@ -27,5 +27,11 @@ public class ArbolBinarioImpl {
         System.out.print("Postorden: ");
         arbol.postorden(arbol.raiz);
         System.out.println();
+
+        System.out.println("Numero de nodos: " + arbol.contarNodos(arbol.raiz));
+        System.out.println("Altura: " + arbol.altura(arbol.raiz));
+        System.out.println("Contar hojas: " + arbol.contarHojas(arbol.raiz));
+        System.out.println("Busqueda de 10: " + arbol.buscar(10));
+        System.out.println("Busqueda de numero de menor valor: " + arbol.buscarMinimo(arbol.raiz));
     }
 }
