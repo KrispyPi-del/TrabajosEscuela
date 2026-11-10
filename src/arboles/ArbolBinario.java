@@ -104,4 +104,11 @@ public class ArbolBinario {
         }
         return buscarMinimo(raiz.izq);
     }
+    public int buscarMayor(Nodo raiz){
+        int valor_may = raiz.valor;
+        if (raiz.dere == null){
+            return valor_may;
+        }
+        return buscarMayor(raiz.dere);
+    }
 }

@@ -33,5 +33,6 @@ public class ArbolBinarioImpl {
         System.out.println("Contar hojas: " + arbol.contarHojas(arbol.raiz));
         System.out.println("Busqueda de 10: " + arbol.buscar(10));
         System.out.println("Busqueda de numero de menor valor: " + arbol.buscarMinimo(arbol.raiz));
+        System.out.println("Buscar el elemento de mayo cantidad: " + arbol.buscarMayor(arbol.raiz));
     }
 }
