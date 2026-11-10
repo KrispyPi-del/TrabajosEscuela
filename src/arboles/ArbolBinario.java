@@ -1,46 +1,58 @@
 package arboles;
 
 public class ArbolBinario {
-    public Nodo raiz; // La dejamos pública para que tu main acceda a ella sin problemas
+    // La raíz del árbol que utilizas en tu método main
+    public Nodo raiz;
 
-    public Nodo insert(Nodo nodo, int valor){
-        // 1. Si el nodo actual es nulo, creamos el nuevo nodo aquí
-        if (nodo == null) {
+    public ArbolBinario() {
+        this.raiz = null;
+    }
+
+    // Método recursivo para insertar un valor en un Árbol Binario de Búsqueda (BST)
+    public Nodo insert(Nodo actual, int valor) {
+        // Si llegamos a una posición vacía, creamos y retornamos el nuevo nodo
+        if (actual == null) {
             return new Nodo(valor);
         }
-        
-        // 2. Usamos "nodo" (el parámetro), NO "raiz"
-        if (valor < nodo.valor) {
-            nodo.izq = insert(nodo.izq, valor);
-        } else if (valor > nodo.valor) {
-            nodo.dere = insert(nodo.dere, valor);
+
+        // Si el valor es menor, va al subárbol izquierdo
+        if (valor < actual.valor) {
+            actual.izq = insert(actual.izq, valor);
+        } 
+        // Si el valor es mayor, va al subárbol derecho
+        else if (valor > actual.valor) {
+            actual.dere = insert(actual.dere, valor);
         }
-        
-        // 3. Retornamos el nodo actual modificado
-        return nodo;
+
+        // Retornamos el nodo actual (sin cambios) para mantener la estructura unida
+        return actual;
     }
 
-    public void preorden(Nodo nodo){
+    // Recorrido Preorden: Raíz -> Izquierda -> Derecha
+    public void preorden(Nodo nodo) {
         if (nodo != null) {
-            System.out.print(nodo.valor + " "); // Imprime en la misma línea para que sea legible
-            preorden(nodo.izq);  // Usar nodo, NO raiz
-            preorden(nodo.dere); // Usar nodo, NO raiz
-        }
-    }
-
-    public void inorden(Nodo nodo){
-        if (nodo != null) {
-            inorden(nodo.izq);   // Usar nodo, NO raiz
             System.out.print(nodo.valor + " ");
-            inorden(nodo.dere);  // Usar nodo, NO raiz
+            preorden(nodo.izq);
+            preorden(nodo.dere);
         }
     }
 
-    public void postorden(Nodo nodo){
+    // Recorrido Inorden: Izquierda -> Raíz -> Derecha
+    public void inorden(Nodo nodo) {
         if (nodo != null) {
-            postorden(nodo.izq);  // Usar nodo, NO raiz
-            postorden(nodo.dere); // Usar nodo, NO raiz
+            inorden(nodo.izq);
+            System.out.print(nodo.valor + " ");
+            inorden(nodo.dere);
+        }
+    }
+
+    // Recorrido Postorden: Izquierda -> Derecha -> Raíz
+    public void postorden(Nodo nodo) {
+        if (nodo != null) {
+            postorden(nodo.izq);
+            postorden(nodo.dere);
             System.out.print(nodo.valor + " ");
         }
     }
 }
+
