@@ -1,10 +1,6 @@
 # 🚀 Trabajos Escuela
 
-> Una compilación de todos los trabajos que he desarrollado en la escuela
-
-
-
-## 🛠️ Tecnologías y herramientas
+> Una compilación de todos los trabajos que he desarrollado en la escuela en la materia de Estructura de Datos
 
 * **Lenguaje:** [Java]
 
@@ -21,6 +17,6 @@ Asegúrate de tener instalado en tu equipo:
    git clone https://github.com/KrispyPi-del/TrabajosEscuela
    ```
 
-## 🤝 Contribución
+## 🤝 Contribución (Para alumnos)
 
 ¡Las contribuciones son bienvenidas! Por favor, abre un *issue* o un *pull request* para discutir cualquier cambio que desees realizar.
