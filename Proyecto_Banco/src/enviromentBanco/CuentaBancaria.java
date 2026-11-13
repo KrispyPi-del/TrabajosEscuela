@@ -2,7 +2,7 @@ package enviromentBanco;
 
 public class CuentaBancaria {
     private int  id;
-    private double saldo;
+    protected double saldo;
     private String titular;
     public CuentaBancaria(int id, String titular, double saldo) {
         this.id = id;
