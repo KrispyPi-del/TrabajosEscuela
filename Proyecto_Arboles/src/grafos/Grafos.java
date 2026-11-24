@@ -70,8 +70,9 @@ public class Grafos {
     public void mostrarMatriz() {
         for (int i = 0; i < matriz.length; i++) {
             for (int j = 0; j < matriz.length; j++) {
-                System.out.print(matriz[i][j] + " ");
+                System.out.print(matriz[i][j] + "  ");
             }
+            System.out.println();
         }
     }
 
@@ -99,19 +100,9 @@ public class Grafos {
     }
 
     public void mostrarParadasPorVertice() {
-        System.out.println("\n--- Paradas (conexiones directas) por materia ---");
-        for (int i = 0; i < vertice; i++) {
-            System.out.print(i + " (" + nombres[i] + ") llega a: ");
-            if (regresarNumVecinos(i) == 0) {
-                System.out.println("Ninguna");
-            } else {
-                for (int k = 0; k < regresarNumVecinos(i); k++) {
-                    int idx = regresarNumVecinos(i);
-                    System.out.print(idx + " (" + nombres[idx] + ")");
-                    if (k < nombres.length - 1) System.out.print(", ");
-                }
-                System.out.println();
-            }
+        for (int i = 0; i < matriz.length; i++) {
+            System.out.println("Vecinos del nodo " + nombres[i] + "(" + i + ")" + " son: ");
+            regresarVecinos(i);
         }
     }
 

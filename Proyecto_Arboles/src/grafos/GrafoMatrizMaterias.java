@@ -20,7 +20,6 @@ public class GrafoMatrizMaterias {
 
         // Mostrar resultados
         grafo.mostrarMatriz();
-        grafo.regresarVecinos(0);
         grafo.mostrarParadasPorVertice();
         grafo.recorridoProfundidad(0);
         grafo.recorridoPorPasos(0);
