@@ -205,4 +205,36 @@ public class Grafos {
             nivel++;
         }
     }
+    public int verticeMenosConectado() {
+        if (vertice == 0) {
+            return -1;
+        }
+
+        int minVertice = 0;
+        int minConexiones = regresarNumVecinos(0);
+
+        for (int i = 1; i < vertice; i++) {
+            int conexiones = regresarNumVecinos(i);
+            if (conexiones < minConexiones) {
+                minConexiones = conexiones;
+                minVertice = i;
+            }
+        }
+
+        return minVertice;
+    }
+    public boolean esCompleto() {
+        int aristas = 0;
+
+        for (int i = 0; i < vertice; i++) {
+            for (int j = i + 1; j < vertice; j++) {
+                if (matriz[i][j] > 0) {
+                    aristas++;
+                }
+            }
+        }
+
+        int aristasEsperadas = vertice * (vertice - 1) / 2;
+        return aristas == aristasEsperadas;
+    }
 }

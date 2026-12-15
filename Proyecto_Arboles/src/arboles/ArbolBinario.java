@@ -102,4 +102,33 @@ public class ArbolBinario {
         }
         return buscarMayor(raiz.dere);
     }
+    public int sumaTotal() {
+        return sumaTotal(this.raiz);
+    }
+
+    public int sumaTotal(Nodo raiz) {
+        if (raiz == null) {
+            return 0;
+        }
+        return raiz.valor + sumaTotal(raiz.izq) + sumaTotal(raiz.dere);
+    }
+    public boolean estaBalanceado() {
+        return estaBalanceado(this.raiz);
+    }
+
+    public boolean estaBalanceado(Nodo raiz) {
+        if (raiz == null) {
+            return true;
+        }
+
+        int alturaIzq = altura(raiz.izq);
+        int alturaDerecha = altura(raiz.dere);
+        int diferencia = Math.abs(alturaIzq - alturaDerecha);
+
+        if (diferencia > 1) {
+            return false;
+        }
+
+        return estaBalanceado(raiz.izq) && estaBalanceado(raiz.dere);
+    }
 }
