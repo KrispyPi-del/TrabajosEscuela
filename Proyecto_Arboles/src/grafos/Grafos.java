@@ -2,219 +2,142 @@ package grafos;
 
 public class Grafos {
     int[][] matriz;
-    int vertice;
-    String[] nombres;
+    int vertices;
 
-    public Grafos(int vertice) {
-        this.vertice = vertice;
-        matriz = new int[vertice][vertice];
-        nombres = new String[vertice];
-
-        // Evita que salga "null" si olvidas ponerle nombre a un nodo
-        for (int i = 0; i < vertice; i++) {
-            nombres[i] = "Nodo " + i;
-        }
+    public Grafos(int vertices) {
+        this.vertices = vertices;
+        matriz = new int[vertices][vertices];
     }
 
-    public void asignarNombre(int indice, String nombre) {
-        if (esValido(indice)) {
-            nombres[indice] = nombre;
-        }
+    // --- AGREGAR Y QUITAR ARISTAS ---
+
+    public void agregarAristaDirigida(int origen, int destino) {
+        matriz[origen][destino] = 1;
     }
 
-    private boolean esValido(int v) {
-        return v >= 0 && v < vertice;
+    public void agregarAristaConPeso(int origen, int destino, int peso) {
+        matriz[origen][destino] = peso;
+        matriz[destino][origen] = peso;
+
     }
 
-    // --- MÉTODOS PARA AGREGAR Y QUITAR ARISTAS ---
-
-    public void agregarArista(int origen, int destino) {
-        agregarPeso(origen, destino, 1); // Reutilizamos código
+    public void agregarAristaDirigidaConPeso(int origen, int destino, int peso) {
+        matriz[origen][destino] = peso;
     }
 
-    public void agregarPeso(int origen, int destino, int peso) {
-        if (esValido(origen) && esValido(destino) && peso > 0) {
-            matriz[origen][destino] = peso;
-            matriz[destino][origen] = peso;
-        }
-    }
-
-    public void agregarAristaDireccion(int origen, int destino) {
-        agregarAristaDireccion(origen, destino, 1);
-    }
-
-    public void agregarAristaDireccion(int origen, int destino, int peso) {
-        if (esValido(origen) && esValido(destino) && peso > 0) {
-            matriz[origen][destino] = peso;
-        }
-    }
 
     public void eliminarArista(int origen, int destino) {
-        if (esValido(origen) && esValido(destino)) {
-            matriz[origen][destino] = 0;
-            matriz[destino][origen] = 0;
-        }
+        matriz[origen][destino] = 0;
+        matriz[destino][origen] = 0;
     }
 
     // --- CONSULTAS ---
 
-    public boolean verificarArista(int origen, int destino) {
-        if (!esValido(origen) || !esValido(destino)) return false;
-        return matriz[origen][destino] > 0;
-    }
-
-    public int medirPeso(int origen, int destino) {
-        if (!esValido(origen) || !esValido(destino)) return 0;
+    public int obtenerPeso(int origen, int destino) {
         return matriz[origen][destino];
     }
 
     public void mostrarMatriz() {
-        for (int i = 0; i < vertice; i++) {
-            for (int j = 0; j < vertice; j++) {
-                System.out.print(matriz[i][j] + "\t"); // \t alinea mejor los números
+        for (int i = 0; i < vertices; i++) {
+            for (int j = 0; j < vertices; j++) {
+                System.out.print(matriz[i][j] + "\t");
             }
             System.out.println();
         }
     }
 
-    public void regresarVecinos(int v) {
-        if (esValido(v)) {
-            for (int i = 0; i < vertice; i++) {
-                if (matriz[v][i] > 0) {
-                    System.out.println("- " + nombres[i] + " (peso: " + matriz[v][i] + ")");
-                }
+    public void mostrarVecinos(int vertice) {
+        for (int i = 0; i < matriz.length; i++) {
+            if (matriz[vertice][i] > 0) {
+                System.out.println("-Vecino con [ " + i + " ], con peso:  " + matriz[vertice][i] + ")");
             }
         }
     }
 
-    public int regresarNumVecinos(int v) {
-        if (!esValido(v)) return 0;
-
+    public int contarVecinos(int vertice) {
         int contador = 0;
-        for (int i = 0; i < vertice; i++) {
-            if (matriz[v][i] > 0) {
-                contador++;
+        for (int i = 0; i < vertices; i++) {
+            if (matriz[vertice][i] > 0) {
+                contador = contador + 1;
             }
         }
         return contador;
     }
 
-    public void mostrarParadasPorVertice() {
-        for (int i = 0; i < vertice; i++) {
-            System.out.println("Vecinos de " + nombres[i] + " (" + i + "):");
-            regresarVecinos(i);
-        }
-    }
 
     // --- RECORRIDOS ---
 
-    // 1. Recorrido en Profundidad normal (DFS)
+    // 1. Recorrido en profundidad normal (DFS)
     public void recorridoProfundidad(int inicio) {
-        if (!esValido(inicio)) return;
-        boolean[] visitado = new boolean[vertice];
+        if (inicio < 0 || inicio >= vertices) {
+            return;
+        }
 
-        System.out.println("\n--- Recorrido en Profundidad (DFS) desde " + nombres[inicio] + " ---");
+        boolean[] visitado = new boolean[vertices];
         dfsRecursivo(inicio, visitado);
         System.out.println();
     }
 
     private void dfsRecursivo(int actual, boolean[] visitado) {
         visitado[actual] = true;
-        System.out.print("[" + actual + ": " + nombres[actual] + "] ");
 
-        for (int i = 0; i < vertice; i++) {
+        for (int i = 0; i < vertices; i++) {
             if (matriz[actual][i] > 0 && !visitado[i]) {
                 dfsRecursivo(i, visitado);
             }
         }
     }
 
-    // 2. Recorrido en Profundidad eligiendo siempre el camino más barato
-    public void recorridoProfundidadBarato(int inicio) {
-        if (!esValido(inicio)) return;
-        boolean[] visitado = new boolean[vertice];
 
-        System.out.println("\n--- Recorrido Más Barato desde " + nombres[inicio] + " ---");
-        dfsBaratoRecursivo(inicio, visitado);
-        System.out.println();
-    }
-
-    private void dfsBaratoRecursivo(int actual, boolean[] visitado) {
-        visitado[actual] = true;
-        System.out.print("[" + actual + ": " + nombres[actual] + "] ");
-
-        // Repetimos hasta que ya no queden vecinos sin visitar desde este nodo
-        while (true) {
-            int mejorVecino = -1;
-            int menorPeso = Integer.MAX_VALUE; // Un número muy grande para comparar
-
-            // Buscamos al vecino disponible con el menor peso
-            for (int i = 0; i < vertice; i++) {
-                if (matriz[actual][i] > 0 && !visitado[i]) {
-                    if (matriz[actual][i] < menorPeso) {
-                        menorPeso = matriz[actual][i];
-                        mejorVecino = i;
-                    }
-                }
-            }
-
-            // Si no encontramos ningún vecino libre, terminamos con este nodo
-            if (mejorVecino == -1) {
-                break;
-            }
-
-            dfsBaratoRecursivo(mejorVecino, visitado);
-        }
-    }
-
-    // 3. Recorrido por Niveles (BFS) usando SOLO arreglos básicos (sin Queue ni LinkedList)
+    // Recorrido por niveles (BFS) usando solo arreglos
     public void recorridoPorPasos(int inicio) {
-        if (!esValido(inicio)) return;
+        if (inicio < 0 || inicio >= vertices) {
+            return;
+        }
 
-        boolean[] visitado = new boolean[vertice];
-        int[] cola = new int[vertice]; // Arreglo normal simulando una fila
-        int frente = 0; // Índice del siguiente nodo por atender
-        int fin = 0;    // Índice donde se guardan los nuevos nodos
+        boolean[] visitado = new boolean[vertices];
+        int[] cola = new int[vertices];
+        int frente = 0;
+        int fin = 0;
 
         visitado[inicio] = true;
         cola[fin] = inicio;
-        fin++;
+        fin = fin + 1;
 
-        System.out.println("\n--- Recorrido por Pasos/Niveles (BFS) desde " + nombres[inicio] + " ---");
         int nivel = 0;
 
         while (frente < fin) {
-            int tamanoNivel = fin - frente; // Cuántos nodos hay en el nivel actual
+            int tamanoNivel = fin - frente;
             System.out.print("Paso " + nivel + ": ");
 
             for (int i = 0; i < tamanoNivel; i++) {
                 int actual = cola[frente];
-                frente++; // Avanzamos al siguiente de la fila
+                frente = frente + 1;
 
-                System.out.print("[" + actual + ": " + nombres[actual] + "] ");
-
-                for (int vecino = 0; vecino < vertice; vecino++) {
+                for (int vecino = 0; vecino < vertices; vecino++) {
                     if (matriz[actual][vecino] > 0 && !visitado[vecino]) {
                         visitado[vecino] = true;
                         cola[fin] = vecino;
-                        fin++;
+                        fin = fin + 1;
                     }
                 }
             }
+
             System.out.println();
-            nivel++;
+            nivel = nivel + 1;
         }
     }
+
     public int verticeMenosConectado() {
-        if (vertice == 0) {
+        if (vertices == 0) {
             return -1;
         }
 
         int minVertice = 0;
-        int minConexiones = regresarNumVecinos(0);
+        int minConexiones = contarVecinos(0);
 
-        for (int i = 1; i < vertice; i++) {
-            int conexiones = regresarNumVecinos(i);
+        for (int i = 1; i < vertices; i++) {
+            int conexiones = contarVecinos(i);
             if (conexiones < minConexiones) {
                 minConexiones = conexiones;
                 minVertice = i;
@@ -223,18 +146,5 @@ public class Grafos {
 
         return minVertice;
     }
-    public boolean esCompleto() {
-        int aristas = 0;
 
-        for (int i = 0; i < vertice; i++) {
-            for (int j = i + 1; j < vertice; j++) {
-                if (matriz[i][j] > 0) {
-                    aristas++;
-                }
-            }
-        }
-
-        int aristasEsperadas = vertice * (vertice - 1) / 2;
-        return aristas == aristasEsperadas;
-    }
 }

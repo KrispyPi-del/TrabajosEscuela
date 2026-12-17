@@ -15,8 +15,7 @@ public class ArbolBinario {
 
         if (valor < actual.valor) {
             actual.izq = insert(actual.izq, valor);
-        }
-        else if (valor > actual.valor) {
+        } else if (valor > actual.valor) {
             actual.dere = insert(actual.dere, valor);
         }
         return actual;
@@ -53,14 +52,6 @@ public class ArbolBinario {
         return 1 + contarNodos(raiz.izq) + contarNodos(raiz.dere);
     }
 
-    public int altura(Nodo raiz) {
-        if (raiz == null) {
-            return 0;
-        }
-        int alturaIzq = altura(raiz.izq);
-        int alturaDerecha = altura(raiz.dere);
-        return Math.max(alturaIzq, alturaDerecha) + 1;
-    }
 
     public int contarHojas(Nodo raiz) {
         if (raiz.izq == null && raiz.dere == null) {
@@ -88,20 +79,23 @@ public class ArbolBinario {
             return buscarRecursivo(actual.dere, valor);
         }
     }
-    public int  buscarMinimo (Nodo raiz){
+
+    public int buscarMinimo(Nodo raiz) {
         int valor_min = raiz.valor;
-        if (raiz.izq == null){
+        if (raiz.izq == null) {
             return valor_min;
         }
         return buscarMinimo(raiz.izq);
     }
-    public int buscarMayor(Nodo raiz){
-        int valor_may = raiz.valor;
-        if (raiz.dere == null){
-            return valor_may;
+
+    public int buscarMayor(Nodo raiz) {
+        int valor_mayor = raiz.valor;
+        if (raiz.dere == null) {
+            return valor_mayor;
         }
         return buscarMayor(raiz.dere);
     }
+
     public int sumaTotal() {
         return sumaTotal(this.raiz);
     }
@@ -111,24 +105,5 @@ public class ArbolBinario {
             return 0;
         }
         return raiz.valor + sumaTotal(raiz.izq) + sumaTotal(raiz.dere);
-    }
-    public boolean estaBalanceado() {
-        return estaBalanceado(this.raiz);
-    }
-
-    public boolean estaBalanceado(Nodo raiz) {
-        if (raiz == null) {
-            return true;
-        }
-
-        int alturaIzq = altura(raiz.izq);
-        int alturaDerecha = altura(raiz.dere);
-        int diferencia = Math.abs(alturaIzq - alturaDerecha);
-
-        if (diferencia > 1) {
-            return false;
-        }
-
-        return estaBalanceado(raiz.izq) && estaBalanceado(raiz.dere);
     }
 }

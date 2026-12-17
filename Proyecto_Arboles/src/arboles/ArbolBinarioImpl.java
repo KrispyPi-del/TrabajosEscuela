@@ -2,7 +2,7 @@ package arboles;
 
 public class ArbolBinarioImpl {
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         ArbolBinario arbol = new ArbolBinario();
 
         arbol.raiz = arbol.insert(arbol.raiz, 50);
@@ -13,9 +13,8 @@ public class ArbolBinarioImpl {
         arbol.raiz = arbol.insert(arbol.raiz, 60);
         arbol.raiz = arbol.insert(arbol.raiz, 80);
         arbol.raiz = arbol.insert(arbol.raiz, 35);
-        System.out.println("Ejercicio 2: ");
-        System.out.println("Suma total: " + arbol.sumaTotal());
-        System.out.println("Ejercicio 3: ");
-        System.out.println("Esta balanceado: " + arbol.estaBalanceado());
+
+        System.out.println("Valor maximo en el arbol " + arbol.buscarMayor(arbol.raiz));
+        System.out.println("Valor minimo en el arbol " + arbol.buscarMinimo(arbol.raiz));
     }
 }
