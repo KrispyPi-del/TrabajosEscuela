@@ -1,5 +1,8 @@
 package grafos;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 public class Grafos {
     int[][] matriz;
     int vertices;
@@ -67,84 +70,46 @@ public class Grafos {
 
     // --- RECORRIDOS ---
 
-    // 1. Recorrido en profundidad normal (DFS)
-    public void recorridoProfundidad(int inicio) {
-        if (inicio < 0 || inicio >= vertices) {
-            return;
-        }
+    public void bfs(int inicio) {
+        boolean[] visitados = new boolean[vertices];
+        Queue<Integer> cola = new LinkedList<>();
+        visitados[inicio] = true;
+        cola.add(inicio);
+        System.out.println("Recorrido BFS desde: " + inicio);
+        while (!cola.isEmpty()) {
+            int actual = cola.poll();
+            System.out.println("Actual: " + actual);
 
-        boolean[] visitado = new boolean[vertices];
-        dfsRecursivo(inicio, visitado);
-        System.out.println();
-    }
-
-    private void dfsRecursivo(int actual, boolean[] visitado) {
-        visitado[actual] = true;
-
-        for (int i = 0; i < vertices; i++) {
-            if (matriz[actual][i] > 0 && !visitado[i]) {
-                dfsRecursivo(i, visitado);
-            }
-        }
-    }
-
-
-    // Recorrido por niveles (BFS) usando solo arreglos
-    public void recorridoPorPasos(int inicio) {
-        if (inicio < 0 || inicio >= vertices) {
-            return;
-        }
-
-        boolean[] visitado = new boolean[vertices];
-        int[] cola = new int[vertices];
-        int frente = 0;
-        int fin = 0;
-
-        visitado[inicio] = true;
-        cola[fin] = inicio;
-        fin = fin + 1;
-
-        int nivel = 0;
-
-        while (frente < fin) {
-            int tamanoNivel = fin - frente;
-            System.out.print("Paso " + nivel + ": ");
-
-            for (int i = 0; i < tamanoNivel; i++) {
-                int actual = cola[frente];
-                frente = frente + 1;
-
-                for (int vecino = 0; vecino < vertices; vecino++) {
-                    if (matriz[actual][vecino] > 0 && !visitado[vecino]) {
-                        visitado[vecino] = true;
-                        cola[fin] = vecino;
-                        fin = fin + 1;
-                    }
+            imprimirVisitados(visitados);
+            for (int i = 0; i < visitados.length; i++) {
+                if (matriz[actual][i] == 1 && !visitados[i]) {
+                    System.out.println("Visitado: " + i);
+                    visitados[i] = true;
+                    cola.add(i);
                 }
             }
-
-            System.out.println();
-            nivel = nivel + 1;
         }
     }
 
-    public int verticeMenosConectado() {
-        if (vertices == 0) {
-            return -1;
-        }
+    public void dfs(int inicio) {
+        boolean[] visitados = new boolean[vertices];
+        System.out.println("Nodo inicio: " + inicio);
+        dfs(inicio, visitados);
 
-        int minVertice = 0;
-        int minConexiones = contarVecinos(0);
+    }
 
-        for (int i = 1; i < vertices; i++) {
-            int conexiones = contarVecinos(i);
-            if (conexiones < minConexiones) {
-                minConexiones = conexiones;
-                minVertice = i;
+    public void dfs(int actual, boolean[] visitados) {
+        visitados[actual] = true;
+        System.out.println("Actual: " + actual);
+        for (int i = 0; i < visitados.length; i++) {
+            if (matriz[actual][i] == 1 && !visitados[i]) {
+                dfs(i, visitados);
             }
         }
-
-        return minVertice;
     }
-
+    public void imprimirVisitados(boolean[] visitados) {
+        for (int i = 0; i < visitados.length; i++) {
+            System.out.println(visitados[i] + " ");
+        }
+    }
 }
